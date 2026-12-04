@@ -1,0 +1,17 @@
+{
+  "proxy": {
+    "mode": "http",
+    "http_proxy_url": "http://user:pass@192.0.2.10:8080",
+    "socknode_proxy_url": "http://user:pass@192.0.2.20:9000",
+    "change_ip_url": "https://api.example.invalid/getip/YOUR_KEY",
+    "kiot_keys": []
+  },
+  "integrations": {
+    "google_sheet_id": "",
+    "google_service_account_email": ""
+  },
+  "desktop": {
+    "zoom_scale": 1.0,
+    "output_dir": "./output"
+  }
+}
