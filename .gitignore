@@ -1,0 +1,56 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Runtime state, databases, logs, uploads & exports
+/config_all/
+/cloudflare/
+/logs/
+/output/
+/img/
+/captchas/
+/link/
+/page/
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.xlsx
+*.xls
+*.csv
+*.bak
+*.session-backup
+
+# Root runtime dumps & local config files
+/*.json
+/*.txt
+!/requirements.txt
+/captcha.png
+/[0-9]*.jpg
+
+# Config directory (allow example templates only)
+/config/*
+!/config/*.example.json
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Node, binaries & local IDE/agent artifacts
+node_modules/
+*.exe
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
