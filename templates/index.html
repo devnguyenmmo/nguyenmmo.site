@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm Tra Số Dư</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            --font-mono: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            margin-bottom: 24px;
+            padding: 24px 28px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+            border: 1px solid #dbeafe;
+            border-radius: 20px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04), 0 14px 36px rgba(37, 99, 235, 0.06);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -56px;
+            right: -40px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.09) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .header h1 {
+            position: relative;
+            font-size: clamp(1.45rem, 2vw, 2rem);
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            position: relative;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 12px 30px rgba(15, 23, 42, 0.04);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 640px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group select {
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .system-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .system-option {
+            position: relative;
+        }
+
+        .system-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .system-option label {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .system-option input:checked + label {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .system-option label:hover {
+            border-color: var(--primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            margin-top: 24px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-primary .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .result-section {
+            display: none;
+        }
+
+        .result-section.visible {
+            display: block;
+        }
+
+        .result-header {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-card .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .stat-card .value.success {
+            color: var(--success);
+        }
+
+        .stat-card .value.warning {
+            color: var(--warning);
+        }
+
+        .stat-card .sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        thead {
+            background: #f8fafc;
+        }
+
+        th {
+            padding: 14px 16px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text);
+            border-bottom: 2px solid var(--border);
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            font-family: inherit;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-ok {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .status-fail {
+            color: var(--danger);
+            font-weight: 600;
+        }
+
+        .status-wait {
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 16px 24px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            max-width: min(560px, calc(100vw - 32px));
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            white-space: normal;
+            line-height: 1.5;
+            box-sizing: border-box;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--danger);
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            white-space: pre-wrap;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .error-message.visible {
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px;
+            color: var(--text-muted);
+        }
+
+        .empty-state svg {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .highlight-row {
+            background: #fef9c3 !important;
+        }
+    </style>
+    {% include 'includes/ui_dialogs.html' %}
+</head>
+<body class="ui-normalized ui-index">
+    <div class="container">
+        <div class="header">
+            <h1>💰 Kiểm Tra Số Dư</h1>
+            <p>Tra cứu số dư, nhiệm vụ và thông tin ngân hàng</p>
+        </div>
+
+        <div class="card">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="account">Tài khoản | Mật khẩu</label>
+                    <input type="text" id="account" placeholder="email|password" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label>Chọn hệ thống</label>
+                    <div class="system-options">
+                        <div class="system-option">
+                            <input type="radio" name="system" id="sys-qq" value="qq" checked>
+                            <label for="sys-qq">QQ</label>
+                        </div>
+                        <div class="system-option">
+                            <input type="radio" name="system" id="sys-tf" value="tf">
+                            <label for="sys-tf">TF</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="limit">Số nhiệm vụ gần nhất</label>
+                    <input type="number" id="limit" value="20" min="1" max="100">
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="btn-check" onclick="checkBalance()">
+                <span id="btn-text">Lấy số dư</span>
+                <span id="btn-spinner" class="spinner" style="display: none;"></span>
+            </button>
+        </div>
+
+        <div class="error-message" id="error-msg"></div>
+
+        <div class="result-section" id="result-section">
+            <div class="card">
+                <div class="result-header">
+                    <div class="stat-card">
+                        <div class="label">Số dư khả dụng</div>
+                        <div class="value success" id="balance-value">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Đang chờ rút</div>
+                        <div class="value warning" id="pending-value">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Thông tin ngân hàng</div>
+                        <div class="value" id="bank-value" style="font-size: 1rem;">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="label">Proxy</div>
+                        <div class="value" id="proxy-value" style="font-size: 0.9rem;">-</div>
+                        <div class="sub" id="proxy-location">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-bottom: 16px;">📋 Danh sách nhiệm vụ</h3>
+                <div class="table-container">
+                    <table id="missions-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>OK</th>
+                                <th>Fail</th>
+                                <th>Wait</th>
+                                <th>Tổng</th>
+                                <th>Thời gian</th>
+                            </tr>
+                        </thead>
+                        <tbody id="missions-body">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let lastCopiedText = '';
+        let lastCopiedRow = null;
+
+        async function checkBalance() {
+            const account = document.getElementById('account').value.trim();
+            const system = document.querySelector('input[name="system"]:checked').value;
+            const limit = parseInt(document.getElementById('limit').value) || 20;
+
+            // Validate
+            if (!account || !account.includes('|')) {
+                showError('Sai định dạng! Hãy nhập: email|password');
+                return;
+            }
+
+            // Show loading
+            setLoading(true);
+            hideError();
+
+            try {
+                const response = await fetch('/api/check-balance', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: account,
+                        password: '',
+                        system: system,
+                        limit: Math.min(Math.max(limit, 1), 100)
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showError(data.error || 'Có lỗi xảy ra');
+                    return;
+                }
+
+                displayResult(data);
+
+            } catch (error) {
+                showError('Lỗi kết nối: ' + error.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        function displayResult(data) {
+            // Update stats
+            document.getElementById('balance-value').textContent = data.balance || '-';
+            document.getElementById('pending-value').textContent = data.pending || '-';
+            document.getElementById('bank-value').textContent = data.bank || '-';
+            document.getElementById('proxy-value').textContent = data.proxy || '-';
+            document.getElementById('proxy-location').textContent = data.proxy_location || '-';
+
+            // Update missions table
+            const tbody = document.getElementById('missions-body');
+            tbody.innerHTML = '';
+
+            if (data.missions && data.missions.length > 0) {
+                data.missions.forEach((mission, index) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${escapeHtml(mission.id)}</td>
+                        <td class="status-ok">${mission.ok}</td>
+                        <td class="status-fail">${mission.failed}</td>
+                        <td class="status-wait">${mission.wait}</td>
+                        <td>${mission.total}</td>
+                        <td>${mission.time}</td>
+                    `;
+                    row.onclick = () => copyRow(row, mission.id);
+                    tbody.appendChild(row);
+                });
+            } else {
+                const emptyRow = document.createElement('tr');
+                emptyRow.innerHTML = `
+                    <td colspan="6" style="text-align: center; padding: 32px; color: var(--text-muted);">
+                        ${data.missions_error || 'Không có nhiệm vụ nào'}
+                    </td>
+                `;
+                tbody.appendChild(emptyRow);
+            }
+
+            // Show result section
+            document.getElementById('result-section').classList.add('visible');
+
+            // Scroll to result
+            document.getElementById('result-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function copyRow(row, text) {
+            // Remove previous highlight
+            if (lastCopiedRow) {
+                lastCopiedRow.classList.remove('highlight-row');
+            }
+
+            // Copy to clipboard
+            navigator.clipboard.writeText(text).then(() => {
+                // Highlight current row
+                row.classList.add('highlight-row');
+                lastCopiedRow = row;
+                lastCopiedText = text;
+
+                showToast('Đã copy: ' + text.substring(0, 20) + '...');
+
+                // Remove highlight after 2 seconds
+                setTimeout(() => {
+                    row.classList.remove('highlight-row');
+                }, 2000);
+            }).catch(err => {
+                showToast('Không thể copy', 'error');
+            });
+        }
+
+        function setLoading(loading) {
+            const btn = document.getElementById('btn-check');
+            const btnText = document.getElementById('btn-text');
+            const btnSpinner = document.getElementById('btn-spinner');
+
+            btn.disabled = loading;
+            btnText.textContent = loading ? 'Đang xử lý...' : 'Lấy số dư';
+            btnSpinner.style.display = loading ? 'inline-block' : 'none';
+        }
+
+        function showError(msg) {
+            const errorEl = document.getElementById('error-msg');
+            errorEl.textContent = msg;
+            errorEl.classList.add('visible');
+        }
+
+        function hideError() {
+            document.getElementById('error-msg').classList.remove('visible');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Handle Enter key
+        document.getElementById('account').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkBalance();
+            }
+        });
+
+        document.getElementById('limit').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkBalance();
+            }
+        });
+    </script>
+    {% include 'includes/ui_shared_css.html' %}
+</body>
+</html>
+

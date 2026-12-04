@@ -1,0 +1,128 @@
+<style>
+    .web-popup {
+        box-sizing: border-box;
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: min(440px, calc(100vw - 32px));
+        max-height: calc(100dvh - 32px);
+        padding: 24px;
+        overflow: auto;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        background: #fff;
+        color: #0f172a;
+        box-shadow: 0 24px 48px rgba(15, 23, 42, .22);
+        font-family: var(--font-sans, 'Inter', sans-serif);
+        text-align: left;
+    }
+    .web-popup::backdrop { background: rgba(15, 23, 42, .55); }
+    .web-popup .web-popup-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .web-popup .web-popup-icon {
+        display: grid; place-items: center; flex: 0 0 40px; height: 40px;
+        border-radius: 12px; background: #eef2ff; color: #4f46e5;
+        font-size: 22px; font-weight: 700;
+    }
+    .web-popup .web-popup-title { margin: 0; color: #0f172a; font-size: 18px; font-weight: 700; line-height: 1.4; }
+    .web-popup .web-popup-message {
+        margin: 0; color: #475569; font-size: 14px; line-height: 1.65;
+        white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .web-popup .web-popup-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+    .web-popup .web-popup-button {
+        box-sizing: border-box; min-height: 42px; min-width: 96px; margin: 0; padding: 10px 18px;
+        border: 1px solid #e2e8f0; border-radius: 10px; background: #fff; color: #475569;
+        font: inherit; font-size: 14px; font-weight: 600; line-height: 1.4; cursor: pointer;
+    }
+    .web-popup .web-popup-button:hover { background: #f1f5f9; }
+    .web-popup .web-popup-button-primary { border-color: #4f46e5; background: #4f46e5; color: #fff; }
+    .web-popup .web-popup-button-primary:hover { border-color: #4338ca; background: #4338ca; }
+    .web-popup .web-popup-button:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 3px; }
+    .web-popup [hidden] { display: none !important; }
+    @media (max-width: 480px) {
+        .web-popup { padding: 20px; border-radius: 16px; }
+        .web-popup .web-popup-actions { flex-wrap: wrap; }
+        .web-popup .web-popup-button { flex: 1; }
+    }
+</style>
+<script>
+    (() => {
+        const queue = [];
+        let popup;
+        let current = null;
+        let previousFocus = null;
+
+        function createPopup() {
+            popup = document.createElement('dialog');
+            popup.className = 'web-popup';
+            popup.setAttribute('aria-labelledby', 'web-popup-title');
+            popup.setAttribute('aria-describedby', 'web-popup-message');
+            popup.innerHTML = `
+                <div class="web-popup-heading">
+                    <span class="web-popup-icon" aria-hidden="true">!</span>
+                    <h2 class="web-popup-title" id="web-popup-title"></h2>
+                </div>
+                <p class="web-popup-message" id="web-popup-message"></p>
+                <div class="web-popup-actions">
+                    <button type="button" class="web-popup-button" data-popup-cancel>Hủy</button>
+                    <button type="button" class="web-popup-button web-popup-button-primary" data-popup-ok></button>
+                </div>`;
+            document.body.appendChild(popup);
+            popup.querySelector('[data-popup-cancel]').addEventListener('click', () => finish(false));
+            popup.querySelector('[data-popup-ok]').addEventListener('click', () => finish(true));
+            popup.addEventListener('cancel', event => {
+                event.preventDefault();
+                finish(false);
+            });
+            popup.addEventListener('keydown', event => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    finish(event.target === popup.querySelector('[data-popup-cancel]') ? false : true);
+                }
+            });
+        }
+
+        function showNext() {
+            if (current || !queue.length) return;
+            if (!popup) createPopup();
+            current = queue.shift();
+            previousFocus = document.activeElement;
+            const isConfirm = current.kind === 'confirm';
+            popup.querySelector('.web-popup-title').textContent = isConfirm ? 'Xác nhận thao tác' : 'Thông báo';
+            popup.querySelector('.web-popup-message').textContent = current.message;
+            popup.querySelector('[data-popup-cancel]').hidden = !isConfirm;
+            popup.querySelector('[data-popup-ok]').textContent = isConfirm ? 'Xác nhận' : 'Đã hiểu';
+            popup.showModal();
+            popup.querySelector(isConfirm ? '[data-popup-cancel]' : '[data-popup-ok]').focus();
+        }
+
+        function finish(accepted) {
+            if (!current) return;
+            const request = current;
+            popup.close();
+            current = null;
+            if (previousFocus && previousFocus.isConnected) previousFocus.focus();
+            request.resolve(accepted);
+            showNext();
+        }
+
+        function request(kind, message) {
+            message = String(message ?? '');
+            // Không thực thi hai lần khi bấm lặp cùng một xác nhận đang mở/chờ.
+            const duplicate = [current, ...queue].find(item => item && item.kind === kind && item.message === message);
+            if (duplicate) return kind === 'confirm' ? Promise.resolve(false) : duplicate.promise;
+            let resolve;
+            const promise = new Promise(done => { resolve = done; });
+            queue.push({ kind, message, resolve, promise });
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', showNext, { once: true });
+            } else {
+                showNext();
+            }
+            return promise;
+        }
+
+        window.uiAlert = message => request('alert', message);
+        window.uiConfirm = message => request('confirm', message);
+    })();
+</script>

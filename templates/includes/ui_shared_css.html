@@ -1,0 +1,199 @@
+<style>
+    /* Chỉ áp dụng cho các template web chính; giữ layout và màu trạng thái. */
+    body.ui-normalized {
+        --primary: #4f46e5;
+        --primary-hover: #4338ca;
+        --border: #e2e8f0;
+        --text: #1e293b;
+        --text-muted: #64748b;
+        --text-light: #64748b;
+        --ui-surface-shadow: 0 1px 3px rgba(15, 23, 42, .04), 0 12px 30px rgba(15, 23, 42, .04);
+        font-family: var(--font-sans, 'Inter', sans-serif);
+    }
+
+    body.ui-normalized :is(.card, .admin-card, .duyet-config-card, .login-card) {
+        border-color: var(--border);
+        border-radius: 16px;
+        box-shadow: var(--ui-surface-shadow);
+    }
+    body.ui-normalized :is(
+        .page .header,
+        .page .page-header,
+        .duyet-hero,
+        .ahp-hero,
+        .ci-hero,
+        #page-nop .dashboard-hero,
+        #page-ruttienall .withdraw-all-hero,
+        #page-checklink .checklink-hero,
+        #page-checkhistory .header,
+        #page-settings .settings-hero
+    ),
+    body.ui-normalized:not(.ui-home) .header {
+        background: linear-gradient(135deg, #fff, #f8fafc);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--ui-surface-shadow);
+        color: #0f172a;
+    }
+    body.ui-normalized :is(
+        .page .header h1,
+        .page .page-header h1,
+        .duyet-hero__title,
+        .ahp-hero__title,
+        .ci-hero__title,
+        .page-hero-title,
+        .thuecloud-hero-title,
+        #page-nop .dashboard-hero h1,
+        #page-ruttienall .withdraw-all-hero h1,
+        #page-checklink .checklink-hero h1,
+        #page-checkhistory .header h1,
+        #page-settings .settings-hero h1
+    ) {
+        color: #0f172a;
+        font-size: clamp(1.45rem, 2vw, 1.9rem);
+        font-weight: 700;
+        letter-spacing: -.02em;
+    }
+    body.ui-normalized:not(.ui-home) .header h1 {
+        font-size: clamp(1.45rem, 2vw, 1.9rem);
+        font-weight: 700;
+    }
+    body.ui-normalized :is(
+        .page .header p,
+        .page .page-header p,
+        .duyet-hero__subtitle,
+        .ahp-hero__subtitle,
+        .ci-hero__subtitle,
+        .page-hero-description,
+        .thuecloud-hero-desc,
+        #page-nop .dashboard-hero p,
+        #page-ruttienall .withdraw-all-hero p,
+        #page-checklink .checklink-hero p,
+        #page-checkhistory .header p,
+        #page-settings .settings-hero p
+    ) {
+        color: var(--text-muted);
+    }
+    body.ui-normalized :is(
+        .duyet-hero__badge,
+        .dashboard-hero__badge,
+        .thuecloud-hero-badge,
+        .page-hero-badge,
+        .ahp-hero__badge,
+        .ci-hero__badge,
+        #page-nop .dashboard-hero__badge,
+        #page-ruttienall .withdraw-all-hero .dashboard-hero__badge,
+        #page-checklink .checklink-hero__badge,
+        #page-settings .settings-hero-badge
+    ) {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        color: #1d4ed8;
+    }
+    body.ui-normalized :is(
+        #page-nop .dashboard-hero-pill,
+        #page-settings .settings-hero-pill,
+        #page-checklink .checklink-hero__meta span,
+        .ahp-hero__status
+    ) {
+        background: #f8fafc;
+        border: 1px solid #dbeafe;
+        color: #1e40af;
+    }
+    body.ui-normalized .ahp-hero__status-dot {
+        background: #10b981;
+    }
+    body.ui-normalized .duyet-hero__icon { background: var(--primary); box-shadow: none; }
+    body.ui-normalized .duyet-hero__headline { margin-bottom: 0; }
+    body.ui-normalized .duyet-config-card::before { background: var(--primary); }
+
+    body.ui-normalized :is(.btn, .uid-get-btn, .ahp-action-btn, .duyet-btn, .login-button, .login-register-button, .register-btn) {
+        border-radius: 10px;
+        font-family: inherit;
+        font-weight: 600;
+    }
+    body.ui-normalized :is(.btn-primary, .page .btn-primary, .uid-get-btn, .login-button, .register-btn--primary) {
+        background: var(--primary);
+        border: 1px solid var(--primary);
+        color: #fff;
+        box-shadow: 0 3px 10px rgba(79, 70, 229, .16);
+    }
+    body.ui-normalized :is(.btn-primary, .page .btn-primary, .uid-get-btn, .login-button, .register-btn--primary):hover:not(:disabled) {
+        background: var(--primary-hover);
+        border-color: var(--primary-hover);
+        box-shadow: 0 4px 12px rgba(79, 70, 229, .2);
+    }
+    body.ui-normalized :is(.btn-secondary, .page .btn-secondary, .login-register-button, .register-btn--secondary) {
+        background: #fff;
+        border: 1px solid var(--border);
+        color: #475569;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+    }
+    body.ui-normalized :is(.btn-secondary, .page .btn-secondary, .login-register-button, .register-btn--secondary):hover:not(:disabled) {
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+    }
+    body.ui-normalized :is(.btn, .uid-get-btn, .ahp-action-btn, .duyet-btn, .login-button, .login-register-button, .register-btn):focus-visible {
+        outline: 3px solid #a5b4fc;
+        outline-offset: 3px;
+    }
+
+    body.ui-normalized .page :is(input[type="text"], input[type="number"], input[type="password"], input[type="email"], input[type="url"], select, textarea):not(.duyet-filter-number):not(.duyet-filter-inline-input):not(.duyet-days-input):not(.ahp-schedule-hours-input):not(.nop-merge-input),
+    body.ui-normalized .form-group :is(input[type="text"], input[type="number"], input[type="password"], input[type="email"], select, textarea),
+    body.ui-normalized :is(.login-input, .register-input, .uid-get-input, .active-settings-form .form-input) {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        color: var(--text);
+    }
+    body.ui-normalized .page :is(input[type="text"], input[type="number"], input[type="password"], input[type="email"], input[type="url"], select, textarea):not(.duyet-filter-number):not(.duyet-filter-inline-input):not(.duyet-days-input):not(.ahp-schedule-hours-input):not(.nop-merge-input):focus,
+    body.ui-normalized .form-group :is(input[type="text"], input[type="number"], input[type="password"], input[type="email"], select, textarea):focus,
+    body.ui-normalized :is(.login-input, .register-input, .uid-get-input, .active-settings-form .form-input):focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, .12);
+    }
+    body.ui-normalized :is(input[type="radio"], input[type="checkbox"]) { accent-color: var(--primary); }
+    body.ui-normalized :is(.form-group label, .login-label, .register-field label) { font-weight: 600; }
+    body.ui-normalized :is(.system-option label, .table-container, .admin-table-wrap) { border-color: var(--border); }
+    body.ui-normalized .system-option input:checked + label { background: var(--primary); border-color: var(--primary); color: #fff; }
+    body.ui-normalized .system-option input:focus-visible + label { outline: 3px solid #a5b4fc; outline-offset: 3px; }
+
+    body.ui-normalized .page table th,
+    body.ui-normalized:not(.ui-home) table th {
+        font-family: var(--font-sans, 'Inter', sans-serif);
+        font-size: .8rem;
+        font-weight: 600;
+        color: #475569;
+        background: #f8fafc;
+        border-color: var(--border);
+        letter-spacing: .02em;
+        text-transform: none;
+    }
+    body.ui-normalized .page table td,
+    body.ui-normalized:not(.ui-home) table td { border-color: var(--border); }
+
+    /* Form thường dùng Inter; dữ liệu task/token và log giữ monospace. */
+    body.ui-nop .form-group :is(input[type="text"], input[type="number"]) { font-family: var(--font-sans); background: #fff; }
+    body.ui-nop textarea { font-family: var(--font-mono); }
+    body.ui-nop .header { max-width: 1352px; margin: 24px auto 0; }
+    body.ui-nop .header > .container { padding: 0; }
+    body.ui-nop .nav-back {
+        color: var(--primary);
+        background: #eef2ff;
+        border: 1px solid #c7d2fe;
+        border-radius: 8px;
+        padding: 8px 14px;
+        text-decoration: none;
+    }
+    body.ui-nop .nav-back:hover { background: #e0e7ff; text-decoration: none; }
+
+    @media (max-width: 1400px) {
+        body.ui-nop .header { margin-left: 24px; margin-right: 24px; }
+    }
+    @media (max-width: 768px) {
+        body.ui-nop .header { margin: 16px 16px 0; padding: 20px; }
+        body.ui-normalized:not(.ui-home):not(.ui-login):not(.ui-nop) { padding: 16px; }
+        body.ui-normalized:not(.ui-home) .card { padding: 20px; }
+        body.ui-normalized:not(.ui-home) .header { padding: 20px; }
+    }
+</style>

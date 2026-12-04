@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập hệ thống</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            --font-mono: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: var(--font-sans);
+            color: #111827;
+            background:
+                radial-gradient(circle at top left, rgba(79, 70, 229, 0.16), transparent 34%),
+                radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.13), transparent 32%),
+                #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        .login-shell {
+            width: 100%;
+            max-width: 440px;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid #e5e7eb;
+            border-radius: 22px;
+            box-shadow: 0 24px 70px rgba(15, 23, 42, 0.14);
+            padding: 34px;
+            backdrop-filter: blur(16px);
+        }
+
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .login-brand-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #4f46e5, #2563eb);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 14px 30px rgba(37, 99, 235, 0.25);
+        }
+
+        .login-brand-icon svg {
+            width: 27px;
+            height: 27px;
+        }
+
+        .login-title {
+            font-size: 1.55rem;
+            line-height: 1.2;
+            font-weight: 800;
+            color: #111827;
+            margin-bottom: 5px;
+        }
+
+        .login-subtitle {
+            font-size: 0.92rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .login-error {
+            display: none;
+            margin-bottom: 18px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid #fecaca;
+            background: #fef2f2;
+            color: #b91c1c;
+            font-size: 0.88rem;
+            font-weight: 650;
+        }
+
+        .login-error.is-visible {
+            display: block;
+        }
+
+        .login-field {
+            margin-bottom: 18px;
+        }
+
+        .login-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-size: 0.86rem;
+            font-weight: 750;
+        }
+
+        .login-input-wrap {
+            position: relative;
+        }
+
+        .login-input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: #94a3b8;
+            pointer-events: none;
+        }
+
+        .login-input {
+            width: 100%;
+            height: 50px;
+            padding: 0 46px 0 44px;
+            border: 1px solid #dbe3ee;
+            border-radius: 14px;
+            background: #f8fafc;
+            color: #111827;
+            font: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+        }
+
+        .login-input:focus {
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.11);
+        }
+
+        .login-toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border: 0;
+            border-radius: 10px;
+            background: transparent;
+            color: #64748b;
+            cursor: pointer;
+            transition: background 180ms ease, color 180ms ease;
+        }
+
+        .login-toggle-password:hover {
+            background: #eef2ff;
+            color: #2563eb;
+        }
+
+        .login-options {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 2px 0 22px;
+        }
+
+        .login-remember {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #475569;
+            font-size: 0.88rem;
+            font-weight: 650;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .login-remember input {
+            width: 17px;
+            height: 17px;
+            accent-color: #2563eb;
+        }
+
+        .login-button,
+        .login-register-button {
+            width: 100%;
+            height: 52px;
+            border-radius: 14px;
+            font: inherit;
+            font-size: 0.98rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease;
+        }
+
+        .login-button {
+            border: 0;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #ffffff;
+            box-shadow: 0 14px 28px rgba(37, 99, 235, 0.22);
+        }
+
+        .login-button:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 18px 34px rgba(37, 99, 235, 0.28);
+        }
+
+        .login-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.72;
+        }
+
+        .login-register-button {
+            margin-top: 14px;
+            border: 1px solid #d1d5db;
+            background: #f8fafc;
+            color: #2563eb;
+            box-shadow: none;
+        }
+
+        .login-register-button:hover {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            transform: translateY(-1px);
+        }
+
+        .login-spinner {
+            display: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.42);
+            border-top-color: #ffffff;
+            border-radius: 999px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        .login-button.is-loading .login-spinner {
+            display: inline-block;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .login-footnote {
+            margin-top: 18px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.78rem;
+            line-height: 1.5;
+        }
+
+        .register-modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(8px);
+        }
+
+        .register-modal-overlay.is-open {
+            display: flex;
+        }
+
+        .register-modal {
+            width: 100%;
+            max-width: 500px;
+            background: #ffffff;
+            border: 1px solid rgba(229, 231, 235, 0.9);
+            border-radius: 22px;
+            box-shadow: 0 30px 80px rgba(15, 23, 42, 0.22);
+            overflow: hidden;
+        }
+
+        .register-modal-header,
+        .register-modal-footer {
+            padding: 22px 24px;
+        }
+
+        .register-modal-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            border-bottom: 1px solid #eef2f7;
+        }
+
+        .register-modal-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .register-modal-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 14px 26px rgba(37, 99, 235, 0.22);
+            flex-shrink: 0;
+        }
+
+        .register-modal-heading h3 {
+            font-size: 1.18rem;
+            line-height: 1.2;
+            color: #111827;
+            margin-bottom: 5px;
+        }
+
+        .register-modal-heading p {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .register-modal-close {
+            width: 36px;
+            height: 36px;
+            border: 0;
+            border-radius: 12px;
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 1.45rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: background 180ms ease, color 180ms ease;
+        }
+
+        .register-modal-close:hover {
+            background: #eef2ff;
+            color: #2563eb;
+        }
+
+        .register-modal-body {
+            padding: 24px;
+        }
+
+        .register-error,
+        .register-success {
+            display: none;
+            margin-bottom: 16px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 0.88rem;
+            font-weight: 650;
+            line-height: 1.5;
+        }
+
+        .register-error.is-visible,
+        .register-success.is-visible {
+            display: block;
+        }
+
+        .register-error {
+            border: 1px solid #fecaca;
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+        .register-success {
+            border: 1px solid #bbf7d0;
+            background: #f0fdf4;
+            color: #15803d;
+        }
+
+        .register-field {
+            margin-bottom: 16px;
+        }
+
+        .register-field label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-size: 0.86rem;
+            font-weight: 750;
+        }
+
+        .register-input {
+            width: 100%;
+            height: 50px;
+            padding: 0 15px;
+            border: 1px solid #dbe3ee;
+            border-radius: 14px;
+            background: #f8fafc;
+            color: #111827;
+            font: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+        }
+
+        .register-input:focus {
+            border-color: #2563eb;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.11);
+        }
+
+        .register-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 4px;
+            padding: 13px 14px;
+            border-radius: 14px;
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            color: #1d4ed8;
+            font-size: 0.86rem;
+            line-height: 1.55;
+        }
+
+        .register-note i {
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .register-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            border-top: 1px solid #eef2f7;
+        }
+
+        .register-btn {
+            min-width: 118px;
+            height: 46px;
+            padding: 0 20px;
+            border-radius: 14px;
+            font: inherit;
+            font-size: 0.94rem;
+            font-weight: 750;
+            border: 1px solid transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease, background 180ms ease, border-color 180ms ease, color 180ms ease;
+        }
+
+        .register-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .register-btn--secondary {
+            background: #f8fafc;
+            border-color: #dbe3ee;
+            color: #475569;
+        }
+
+        .register-btn--secondary:hover:not(:disabled) {
+            background: #f1f5f9;
+        }
+
+        .register-btn--primary {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #ffffff;
+            box-shadow: 0 14px 28px rgba(37, 99, 235, 0.2);
+        }
+
+        .register-btn--primary:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 18px 34px rgba(37, 99, 235, 0.24);
+        }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 16px;
+            }
+
+            .login-card {
+                padding: 26px 20px;
+                border-radius: 20px;
+            }
+
+            .login-brand {
+                align-items: flex-start;
+            }
+
+            .login-title {
+                font-size: 1.34rem;
+            }
+
+            .register-modal-overlay {
+                padding: 14px;
+            }
+
+            .register-modal-header,
+            .register-modal-body,
+            .register-modal-footer {
+                padding-left: 18px;
+                padding-right: 18px;
+            }
+
+            .register-modal-footer {
+                flex-direction: column-reverse;
+            }
+
+            .register-btn {
+                width: 100%;
+            }
+        }
+    </style>
+    {% include 'includes/ui_dialogs.html' %}
+</head>
+<body class="ui-normalized ui-login">
+    <main class="login-shell">
+        <section class="login-card" aria-label="Đăng nhập hệ thống">
+            <div class="login-brand">
+                <span class="login-brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"></path>
+                        <path d="M9 12l2 2 4-5"></path>
+                    </svg>
+                </span>
+                <div>
+                    <h1 class="login-title">Đăng nhập hệ thống</h1>
+                    <p class="login-subtitle">Vui lòng đăng nhập để tiếp tục.</p>
+                </div>
+            </div>
+
+            <div class="login-error {% if error %}is-visible{% endif %}" id="login-error">{{ error }}</div>
+
+            <form method="POST" action="/login{% if request.args.get('next') %}?next={{ request.args.get('next') | urlencode }}{% endif %}" id="login-form" onsubmit="return handleLoginSubmit()">
+                <div class="login-field">
+                    <label for="username">Tài khoản</label>
+                    <div class="login-input-wrap">
+                        <svg class="login-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M20 21a8 8 0 0 0-16 0"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <input class="login-input" type="text" id="username" name="username" placeholder="Nhập tài khoản" autocomplete="username" required autofocus>
+                    </div>
+                </div>
+
+                <div class="login-field">
+                    <label for="password">Mật khẩu</label>
+                    <div class="login-input-wrap">
+                        <svg class="login-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <input class="login-input" type="password" id="password" name="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+                        <button class="login-toggle-password" type="button" onclick="togglePassword()" aria-label="Hiện hoặc ẩn mật khẩu">○</button>
+                    </div>
+                </div>
+
+                <div class="login-options">
+                    <label class="login-remember" for="remember">
+                        <input type="checkbox" id="remember" name="remember" value="1">
+                        <span>Ghi nhớ đăng nhập</span>
+                    </label>
+                </div>
+
+                <button class="login-button" type="submit" id="login-button">
+                    <span id="login-button-text">Đăng nhập</span>
+                    <span class="login-spinner" aria-hidden="true"></span>
+                </button>
+
+                <button class="login-register-button" type="button" id="open-register-btn" onclick="openRegisterModal()">
+                    <i class="bi bi-person-plus"></i>
+                    Đăng ký tài khoản
+                </button>
+            </form>
+
+            <p class="login-footnote">Welcome to NguyenMMO</p>
+        </section>
+    </main>
+
+    <div class="register-modal-overlay" id="register-modal-overlay" style="display:none;">
+        <div class="register-modal" role="dialog" aria-modal="true" aria-labelledby="register-modal-title">
+            <div class="register-modal-header">
+                <div class="register-modal-heading">
+                    <span class="register-modal-icon"><i class="bi bi-person-plus"></i></span>
+                    <div>
+                        <h3 id="register-modal-title">Đăng ký tài khoản</h3>
+                        <p>Tạo tài khoản mới để sử dụng hệ thống.</p>
+                    </div>
+                </div>
+                <button type="button" class="register-modal-close" onclick="closeRegisterModal()" aria-label="Đóng">×</button>
+            </div>
+
+            <div class="register-modal-body">
+                <div class="register-error" id="register-error"></div>
+                <div class="register-success" id="register-success"></div>
+
+                <div class="register-field">
+                    <label for="register-username">Tên tài khoản</label>
+                    <input type="text" id="register-username" class="register-input" autocomplete="username" placeholder="Nhập tên tài khoản">
+                </div>
+
+                <div class="register-field">
+                    <label for="register-password">Mật khẩu</label>
+                    <input type="password" id="register-password" class="register-input" autocomplete="new-password" placeholder="Tối thiểu 3 ký tự">
+                </div>
+
+                <div class="register-field">
+                    <label for="register-password-confirm">Nhập lại mật khẩu</label>
+                    <input type="password" id="register-password-confirm" class="register-input" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
+                </div>
+
+                <div class="register-note">
+                    <i class="bi bi-info-circle"></i>
+                    <span>Nếu hệ thống chưa bật tự động duyệt, tài khoản sẽ ở trạng thái chờ admin phê duyệt.</span>
+                </div>
+            </div>
+
+            <div class="register-modal-footer">
+                <button type="button" class="register-btn register-btn--secondary" onclick="closeRegisterModal()">Hủy</button>
+                <button type="button" class="register-btn register-btn--primary" id="register-submit-btn" onclick="submitRegisterRequest()">
+                    <i class="bi bi-person-plus"></i>
+                    Đăng ký
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const input = document.getElementById('password');
+            const btn = document.querySelector('.login-toggle-password');
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            btn.textContent = isPassword ? '●' : '○';
+        }
+
+        function handleLoginSubmit() {
+            const button = document.getElementById('login-button');
+            const text = document.getElementById('login-button-text');
+            const error = document.getElementById('login-error');
+            if (error) error.classList.remove('is-visible');
+            button.disabled = true;
+            button.classList.add('is-loading');
+            text.textContent = 'Đang đăng nhập...';
+            return true;
+        }
+
+        function showRegisterError(message) {
+            const errorEl = document.getElementById('register-error');
+            const successEl = document.getElementById('register-success');
+            if (successEl) {
+                successEl.textContent = '';
+                successEl.classList.remove('is-visible');
+            }
+            if (!errorEl) return;
+            errorEl.textContent = message || '';
+            errorEl.classList.toggle('is-visible', !!message);
+        }
+
+        function showRegisterSuccess(message) {
+            const errorEl = document.getElementById('register-error');
+            const successEl = document.getElementById('register-success');
+            if (errorEl) {
+                errorEl.textContent = '';
+                errorEl.classList.remove('is-visible');
+            }
+            if (!successEl) return;
+            successEl.textContent = message || '';
+            successEl.classList.toggle('is-visible', !!message);
+        }
+
+        function openRegisterModal() {
+            const modal = document.getElementById('register-modal-overlay');
+            if (!modal) return;
+            modal.style.display = 'flex';
+            modal.classList.add('is-open');
+            showRegisterError('');
+            showRegisterSuccess('');
+            document.getElementById('register-username').value = '';
+            document.getElementById('register-password').value = '';
+            document.getElementById('register-password-confirm').value = '';
+            const submitBtn = document.getElementById('register-submit-btn');
+            if (submitBtn) submitBtn.disabled = false;
+            setTimeout(() => document.getElementById('register-username')?.focus(), 50);
+        }
+
+        function closeRegisterModal() {
+            const modal = document.getElementById('register-modal-overlay');
+            if (!modal) return;
+            modal.classList.remove('is-open');
+            modal.style.display = 'none';
+        }
+
+        async function submitRegisterRequest() {
+            const username = document.getElementById('register-username').value.trim();
+            const password = document.getElementById('register-password').value;
+            const confirmPassword = document.getElementById('register-password-confirm').value;
+            const submitBtn = document.getElementById('register-submit-btn');
+
+            showRegisterError('');
+            showRegisterSuccess('');
+
+            if (!username || username.length < 3) {
+                showRegisterError('Tên tài khoản phải có ít nhất 3 ký tự.');
+                return;
+            }
+
+            if (!password || password.length < 3) {
+                showRegisterError('Mật khẩu phải có ít nhất 3 ký tự.');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showRegisterError('Mật khẩu nhập lại không khớp.');
+                return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password, confirmPassword })
+                });
+                const contentType = String(response.headers.get('content-type') || '').toLowerCase();
+                if (!contentType.includes('application/json')) {
+                    throw new Error('API đăng ký chưa sẵn sàng trên backend');
+                }
+                const data = await response.json();
+                if (!response.ok || data.success === false) {
+                    throw new Error(data.error || 'Đăng ký thất bại.');
+                }
+
+                const message = data.message || (data.status === 'active'
+                    ? 'Đăng ký thành công. Bạn có thể đăng nhập ngay.'
+                    : 'Đăng ký thành công. Tài khoản đang chờ admin duyệt.');
+
+                showRegisterSuccess(message);
+
+                if (data.status === 'active') {
+                    document.getElementById('username').value = username;
+                    document.getElementById('password').value = password;
+                    setTimeout(() => {
+                        closeRegisterModal();
+                        const loginError = document.getElementById('login-error');
+                        if (loginError) {
+                            loginError.textContent = '';
+                            loginError.classList.remove('is-visible');
+                        }
+                    }, 900);
+                } else {
+                    setTimeout(() => {
+                        closeRegisterModal();
+                    }, 1200);
+                }
+            } catch (error) {
+                showRegisterError(error.message || 'Đăng ký thất bại.');
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeRegisterModal();
+            }
+        });
+
+        document.getElementById('register-modal-overlay')?.addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeRegisterModal();
+            }
+        });
+    </script>
+    {% include 'includes/ui_shared_css.html' %}
+</body>
+</html>

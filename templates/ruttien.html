@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rút Tiền</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            --font-mono: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 24px;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            position: relative;
+            overflow: hidden;
+            text-align: left;
+            margin-bottom: 24px;
+            padding: 24px 28px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+            border: 1px solid #dbeafe;
+            border-radius: 20px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04), 0 14px 36px rgba(37, 99, 235, 0.06);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -56px;
+            right: -40px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.09) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .header h1 {
+            position: relative;
+            font-size: clamp(1.45rem, 2vw, 2rem);
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            position: relative;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 12px 30px rgba(15, 23, 42, 0.04);
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text);
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"],
+        .form-group select {
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .system-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .system-option {
+            position: relative;
+        }
+
+        .system-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .system-option label {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .system-option input:checked + label {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .system-option label:hover {
+            border-color: var(--primary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .btn-success:hover:not(:disabled) {
+            background: #059669;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-success:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            margin-top: 16px;
+        }
+
+        .result-card .label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .result-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .result-card .value.success {
+            color: var(--success);
+        }
+
+        .result-card .value.warning {
+            color: var(--warning);
+        }
+
+        .result-card .sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .result-card .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .result-card .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .result-card .info-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .result-card .info-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 16px 24px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            max-width: min(560px, calc(100vw - 32px));
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            white-space: normal;
+            line-height: 1.5;
+            box-sizing: border-box;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        .error-message {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: var(--danger);
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            white-space: pre-wrap;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .error-message.visible {
+            display: block;
+        }
+
+        .result-section {
+            display: none;
+        }
+
+        .result-section.visible {
+            display: block;
+        }
+
+        .button-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .button-row .btn {
+            flex: 1;
+        }
+
+        .balance-section {
+            display: none;
+        }
+
+        .balance-section.visible {
+            display: block;
+        }
+    </style>
+    {% include 'includes/ui_dialogs.html' %}
+</head>
+<body class="ui-normalized ui-ruttien">
+    <div class="container">
+        <div class="header">
+            <h1>💸 Rút Tiền</h1>
+            <p>Đăng nhập và rút tiền về ngân hàng</p>
+        </div>
+
+        <div class="card">
+            <div class="form-group">
+                <label for="account">Tài khoản | Mật khẩu</label>
+                <input type="text" id="account" placeholder="email|password" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label>Chọn hệ thống</label>
+                <div class="system-options">
+                    <div class="system-option">
+                        <input type="radio" name="system" id="sys-qq" value="qq" checked>
+                        <label for="sys-qq">QQ</label>
+                    </div>
+                    <div class="system-option">
+                        <input type="radio" name="system" id="sys-tf" value="tf">
+                        <label for="sys-tf">TF</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button class="btn btn-primary" id="btn-check" onclick="checkBalance()">
+                    <span id="btn-check-text">💰 Lấy số dư</span>
+                    <span id="btn-check-spinner" class="spinner" style="display: none;"></span>
+                </button>
+                
+                <button class="btn btn-success" id="btn-withdraw" onclick="withdraw()" disabled>
+                    <span id="btn-withdraw-text">Rút tiền</span>
+                    <span id="btn-withdraw-spinner" class="spinner" style="display: none;"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="error-message" id="error-msg"></div>
+
+        <div class="balance-section" id="balance-section">
+            <div class="card">
+                <div class="result-card">
+                    <div class="info-row">
+                        <span class="info-label">Khả dụng</span>
+                        <span class="info-value success" id="balance-available">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Chờ rút</span>
+                        <span class="info-value warning" id="balance-pending">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Ngân hàng</span>
+                        <span class="info-value" id="balance-bank">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Proxy</span>
+                        <span class="info-value" id="balance-proxy">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-section" id="result-section">
+            <div class="card">
+                <div class="result-card">
+                    <div class="label">Số tiền có thể rút</div>
+                    <div class="value success" id="amount-value">-</div>
+                </div>
+                
+                <div class="result-card" id="bank-card" style="display: none;">
+                    <div class="label">Thông tin ngân hàng</div>
+                    <div class="value" id="bank-value" style="font-size: 1rem;">-</div>
+                </div>
+
+                <div class="result-card" id="pending-card" style="display: none;">
+                    <div class="label">Đang chờ rút</div>
+                    <div class="value warning" id="pending-value">-</div>
+                </div>
+
+                <div class="result-card" id="message-card">
+                    <div class="label">Trạng thái</div>
+                    <div class="value" id="message-value">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Store balance data
+        let balanceData = {
+            token: null,
+            system: null,
+            available: '0',
+            pending: '0',
+            bank: '',
+            proxy: ''
+        };
+
+        async function checkBalance() {
+            const account = document.getElementById('account').value.trim();
+            const system = document.querySelector('input[name="system"]:checked').value;
+
+            // Validate
+            if (!account || !account.includes('|')) {
+                showError('Sai định dạng! Hãy nhập: email|password');
+                return;
+            }
+
+            // Show loading
+            setCheckLoading(true);
+            hideError();
+
+            try {
+                const response = await fetch('/api/check-balance', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: account,
+                        password: '',
+                        system: system
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showError(data.error || 'Có lỗi xảy ra');
+                    return;
+                }
+
+                // Store balance data
+                balanceData = {
+                    token: data.token,
+                    system: system,
+                    available: data.balance || '0',
+                    pending: data.pending || '0',
+                    bank: data.bank || '',
+                    proxy: data.proxy || ''
+                };
+
+                // Display balance
+                displayBalance(data);
+
+                // Enable withdraw button
+                document.getElementById('btn-withdraw').disabled = false;
+
+            } catch (error) {
+                showError('Lỗi kết nối: ' + error.message);
+            } finally {
+                setCheckLoading(false);
+            }
+        }
+
+        function displayBalance(data) {
+            // Update balance section
+            document.getElementById('balance-available').textContent = (data.balance || '0') + 'đ';
+            document.getElementById('balance-pending').textContent = (data.pending || '0') + 'đ';
+            document.getElementById('balance-bank').textContent = data.bank || 'Chưa cập nhật';
+            document.getElementById('balance-proxy').textContent = data.proxy || '-';
+
+            // Show balance section
+            document.getElementById('balance-section').classList.add('visible');
+        }
+
+        async function withdraw() {
+            const account = document.getElementById('account').value.trim();
+
+            // Validate
+            if (!balanceData.token) {
+                showError('Vui lòng lấy số dư trước!');
+                return;
+            }
+
+            // Show loading
+            setWithdrawLoading(true);
+            hideError();
+
+            try {
+                const response = await fetch('/api/withdraw-with-token', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        token: balanceData.token,
+                        system: balanceData.system,
+                        account: account
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showError(data.error || 'Có lỗi xảy ra');
+                    return;
+                }
+
+                displayResult(data);
+
+            } catch (error) {
+                showError('Lỗi kết nối: ' + error.message);
+            } finally {
+                setWithdrawLoading(false);
+            }
+        }
+
+        function displayResult(data) {
+            // Update values
+            document.getElementById('amount-value').textContent = (data.amount || '0') + 'đ';
+            document.getElementById('message-value').textContent = data.message || '-';
+
+            // Bank
+            const bankCard = document.getElementById('bank-card');
+            if (data.bank) {
+                bankCard.style.display = 'block';
+                document.getElementById('bank-value').textContent = data.bank;
+            } else {
+                bankCard.style.display = 'none';
+            }
+
+            // Pending
+            const pendingCard = document.getElementById('pending-card');
+            if (data.pending) {
+                pendingCard.style.display = 'block';
+                document.getElementById('pending-value').textContent = data.pending + 'đ';
+            } else {
+                pendingCard.style.display = 'none';
+            }
+
+            // Show result section
+            document.getElementById('result-section').classList.add('visible');
+
+            // Scroll to result
+            document.getElementById('result-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function setCheckLoading(loading) {
+            const btn = document.getElementById('btn-check');
+            const btnText = document.getElementById('btn-check-text');
+            const btnSpinner = document.getElementById('btn-check-spinner');
+
+            btn.disabled = loading;
+            btnText.textContent = loading ? 'Đang lấy số dư...' : '💰 Lấy số dư';
+            btnSpinner.style.display = loading ? 'inline-block' : 'none';
+        }
+
+        function setWithdrawLoading(loading) {
+            const btn = document.getElementById('btn-withdraw');
+            const btnText = document.getElementById('btn-withdraw-text');
+            const btnSpinner = document.getElementById('btn-withdraw-spinner');
+
+            btn.disabled = loading;
+            btnText.textContent = loading ? 'Đang rút tiền...' : 'Rút tiền';
+            btnSpinner.style.display = loading ? 'inline-block' : 'none';
+        }
+
+        function showError(msg) {
+            const errorEl = document.getElementById('error-msg');
+            errorEl.textContent = msg;
+            errorEl.classList.add('visible');
+        }
+
+        function hideError() {
+            document.getElementById('error-msg').classList.remove('visible');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast ' + type + ' show';
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Handle Enter key
+        document.getElementById('account').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkBalance();
+            }
+        });
+    </script>
+    {% include 'includes/ui_shared_css.html' %}
+</body>
+</html>

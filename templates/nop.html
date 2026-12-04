@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nộp Nhiệm Vụ - Up Links</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            --font-mono: 'SFMono-Regular', Consolas, 'Courier New', monospace;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
+
+        .header {
+            position: relative;
+            overflow: hidden;
+            max-width: 1400px;
+            margin: 24px auto 0;
+            padding: 24px 28px;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+            border: 1px solid #dbeafe;
+            border-radius: 20px;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04), 0 14px 36px rgba(37, 99, 235, 0.06);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -56px;
+            right: -40px;
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.09) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .header h1 {
+            position: relative;
+            font-size: clamp(1.45rem, 2vw, 1.9rem);
+            margin-bottom: 8px;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+
+        .header p {
+            position: relative;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 12px 30px rgba(15, 23, 42, 0.04);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: 'Consolas', 'Monaco', monospace;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .system-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .system-option {
+            position: relative;
+        }
+
+        .system-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .system-option label {
+            display: inline-block;
+            margin: 0;
+            padding: 10px 20px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .system-option input[type="radio"]:checked + label {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-primary:disabled {
+            background: var(--text-light);
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+        }
+
+        .inline-form {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .inline-form .form-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0;
+        }
+
+        .inline-form .form-group label {
+            margin-bottom: 0;
+            white-space: nowrap;
+        }
+
+        .inline-form input {
+            width: 88px;
+            text-align: center;
+        }
+
+        .error-message {
+            background: #fef2f2;
+            color: var(--danger);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .error-message.visible {
+            display: block;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .status-success {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .status-warning {
+            color: var(--warning);
+        }
+
+        .status-error {
+            color: var(--danger);
+        }
+
+        .status-pending {
+            color: var(--text-light);
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .result-section {
+            display: none;
+        }
+
+        .result-section.visible {
+            display: block;
+        }
+
+        .log-container {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-break: break-all;
+        }
+
+        .log-entry {
+            margin-bottom: 4px;
+            padding: 4px 0;
+            border-bottom: 1px solid #334155;
+        }
+
+        .log-entry.success {
+            color: var(--success);
+        }
+
+        .log-entry.error {
+            color: var(--danger);
+        }
+
+        .log-entry.warning {
+            color: var(--warning);
+        }
+
+        .log-entry.info {
+            color: #60a5fa;
+        }
+
+        .help-text {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .nav-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid #c7d2fe;
+            background: #eef2ff;
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .nav-back:hover {
+            background: #e0e7ff;
+            text-decoration: none;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+    {% include 'includes/ui_dialogs.html' %}
+</head>
+<body class="ui-normalized ui-nop">
+    <div class="header">
+        <div class="container">
+            <a href="/home" class="nav-back">← Về trang chủ</a>
+            <h1>📤 Nộp Nhiệm Vụ - Up Links</h1>
+            <p>Up links nhiệm vụ hàng loạt lên hệ thống TF/QQ</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Cấu hình -->
+        <div class="card">
+            <h3 style="margin-bottom: 16px;">⚙️ Cấu hình</h3>
+            
+            <div class="form-group">
+                <label>Chọn hệ thống</label>
+                <div class="system-options">
+                    <div class="system-option">
+                        <input type="radio" name="system" id="sys-tf" value="tf" checked>
+                        <label for="sys-tf">Traffic90 (TF)</label>
+                    </div>
+                    <div class="system-option">
+                        <input type="radio" name="system" id="sys-qq" value="qq">
+                        <label for="sys-qq">QQ88 (QQ)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Số luồng song song</label>
+                <input type="number" id="num-workers" value="1" min="1" max="10" style="width: 100px;">
+                <p class="help-text">Mặc định: 1. Nếu từ 2 trở lên, mỗi luồng sẽ bắt đầu lệch nhau 15-20s</p>
+            </div>
+
+            <div class="form-group">
+                <label>Delay giữa các task (phút)</label>
+                <div class="inline-form">
+                    <div class="form-group">
+                        <label style="font-size: 0.85rem;">Từ</label>
+                        <input type="number" id="delay-min" value="0" min="0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label style="font-size: 0.85rem;">đến</label>
+                        <input type="number" id="delay-max" value="0" min="0" step="0.1">
+                    </div>
+                </div>
+                <p class="help-text">Để 0-0 nếu không cần delay</p>
+            </div>
+
+            <div class="form-group">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;">
+                    <input type="checkbox" id="check-nop-enabled" style="width:16px;height:16px;accent-color:#10b981;cursor:pointer;">
+                    <span>Check link đã nộp (kiểm tra ngẫu nhiên 3 link/file trước khi up)</span>
+                </label>
+                <p class="help-text">Sử dụng token Bearer của chính tài khoản nộp để kiểm tra qua API check-trom-link</p>
+            </div>
+        </div>
+
+        <!-- Danh sách task -->
+        <div class="card">
+            <h3 style="margin-bottom: 16px;">📋 Danh sách Task</h3>
+            
+            <div class="form-group">
+                <label for="task-list">Nhập danh sách (mỗi dòng: email|password|đường_dẫn_file.xlsx|missionId)</label>
+                <textarea id="task-list" placeholder="email1|password1|C:\links\file1.xlsx|mission_id_1
+email2|password2|C:\links\file2.xlsx|mission_id_2
+email3|password3|C:\links\file3.xlsx|mission_id_3"></textarea>
+                <p class="help-text">Mỗi dòng một task. File Excel cần có cột link ở cột A (từ dòng 2)</p>
+            </div>
+
+            <div class="btn-group" style="margin-bottom: 16px;">
+                <button class="btn btn-secondary" onclick="createRowsFromList()">
+                    ➕ Tạo hàng từ danh sách
+                </button>
+                <button class="btn btn-secondary" onclick="checkDuplicatesBeforeUp()">
+                    🔍 Kiểm tra trùng đã up
+                </button>
+                <button class="btn btn-secondary" onclick="filterDuplicatesAndRecreate()">
+                    ♻️ Lọc trùng + tạo lại file
+                </button>
+                <button class="btn btn-secondary" onclick="deleteAllRows()">
+                    🗑 Xóa tất cả hàng
+                </button>
+                <span id="row-status" style="margin-left: 12px; color: var(--text-light); align-self: center;">Chưa tạo hàng</span>
+            </div>
+            <div id="dup-report" class="help-text" style="margin-bottom: 12px;"></div>
+
+            <!-- Bảng hiển thị các hàng đã tạo -->
+            <div class="table-container" style="margin-bottom: 16px;">
+                <table id="tasks-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">#</th>
+                            <th>Email</th>
+                            <th>Password</th>
+                            <th>File Excel</th>
+                            <th>Mission ID</th>
+                            <th style="width: 80px;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tasks-body">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn btn-primary" id="btn-start" onclick="startQueue()">
+                    <span id="btn-text">▶️ Bắt đầu chạy hàng đợi</span>
+                    <span id="btn-spinner" class="spinner" style="display: none;"></span>
+                </button>
+                <button class="btn btn-danger" id="btn-stop" onclick="stopQueue()" disabled>
+                    ⏹ Dừng sau task hiện tại
+                </button>
+                <button class="btn btn-secondary" onclick="clearQueue()">
+                    🗑 Xóa danh sách
+                </button>
+            </div>
+        </div>
+
+        <!-- Thống kê -->
+        <div class="stats" id="stats-section" style="display: none;">
+            <div class="stat-card">
+                <div class="stat-value" id="stat-total">0</div>
+                <div class="stat-label">Tổng số task</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-completed">0</div>
+                <div class="stat-label">Hoàn thành</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-running">0</div>
+                <div class="stat-label">Đang chạy</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-pending">0</div>
+                <div class="stat-label">Chờ xử lý</div>
+            </div>
+        </div>
+
+        <!-- Kết quả -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h3>📝 Kết quả</h3>
+                <button class="btn btn-secondary" onclick="copyResults()">📋 Copy kết quả</button>
+            </div>
+            
+            <div class="error-message" id="error-msg"></div>
+
+            <div class="table-container">
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Email</th>
+                            <th>Mission ID</th>
+                            <th>Số link</th>
+                            <th>Thời gian</th>
+                            <th>Trạng thái</th>
+                            <th>Chi tiết</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Log -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                <h3>📜 Log</h3>
+                <button class="btn btn-secondary" onclick="clearLog()">Xóa log</button>
+            </div>
+            <div class="log-container" id="log-container">
+                <div class="log-entry info">Sẵn sàng...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isRunning = false;
+        let tasks = [];
+        let results = [];
+
+        function showError(msg) {
+            const el = document.getElementById('error-msg');
+            el.textContent = msg;
+            el.classList.add('visible');
+        }
+
+        function hideError() {
+            document.getElementById('error-msg').classList.remove('visible');
+        }
+
+        function setLoading(loading) {
+            const btn = document.getElementById('btn-start');
+            const stopBtn = document.getElementById('btn-stop');
+            const spinner = document.getElementById('btn-spinner');
+            const text = document.getElementById('btn-text');
+            
+            btn.disabled = loading;
+            stopBtn.disabled = !loading;
+            spinner.style.display = loading ? 'inline-block' : 'none';
+            text.textContent = loading ? '⏳ Đang chạy...' : '▶️ Bắt đầu chạy hàng đợi';
+            
+            isRunning = loading;
+            
+            if (loading) {
+                document.getElementById('stats-section').style.display = 'grid';
+            }
+        }
+
+        function addLog(message, type = 'info') {
+            const container = document.getElementById('log-container');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            container.appendChild(entry);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function updateStats() {
+            const total = tasks.length;
+            const completed = results.filter(r => r.status === 'completed').length;
+            const running = results.filter(r => r.status === 'running').length;
+            const pending = total - completed - running;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-completed').textContent = completed;
+            document.getElementById('stat-running').textContent = running;
+            document.getElementById('stat-pending').textContent = pending;
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '-';
+            return text.replace(/&/g, '&amp;')
+                       .replace(/</g, '&lt;')
+                       .replace(/>/g, '&gt;')
+                       .replace(/"/g, '&quot;');
+        }
+
+        function addResult(result) {
+            results.push(result);
+            const tbody = document.getElementById('results-body');
+            const row = document.createElement('tr');
+            
+            let statusClass = 'status-pending';
+            if (result.status === 'completed') statusClass = 'status-success';
+            else if (result.status === 'running' || result.status === 'skipped') statusClass = 'status-warning';
+            else if (result.status === 'error') statusClass = 'status-error';
+
+            row.innerHTML = `
+                <td>${results.length}</td>
+                <td>${escapeHtml(result.email)}</td>
+                <td>${escapeHtml(result.missionId)}</td>
+                <td>${result.numLinks || '-'}</td>
+                <td>${result.time || '-'}</td>
+                <td class="${statusClass}">${escapeHtml(result.statusText)}</td>
+                <td>${escapeHtml(result.details)}</td>
+            `;
+            tbody.appendChild(row);
+            updateStats();
+        }
+
+        function updateResult(index, result) {
+            results[index] = { ...results[index], ...result };
+            const tbody = document.getElementById('results-body');
+            const rows = tbody.querySelectorAll('tr');
+            if (rows[index]) {
+                const row = rows[index];
+                const cells = row.querySelectorAll('td');
+                
+                cells[3].textContent = result.numLinks || '-';
+                cells[4].textContent = result.time || '-';
+                cells[5].textContent = result.statusText;
+                
+                let statusClass = 'status-pending';
+                if (result.status === 'completed') statusClass = 'status-success';
+                else if (result.status === 'running' || result.status === 'skipped') statusClass = 'status-warning';
+                else if (result.status === 'error') statusClass = 'status-error';
+                cells[5].className = statusClass;
+                
+                cells[6].textContent = result.details || '-';
+            }
+            updateStats();
+        }
+
+        async function clearQueue() {
+            if (isRunning) {
+                if (!(await uiConfirm('Đang có task đang chạy. Bạn có chắc muốn xóa?'))) return;
+            }
+            document.getElementById('task-list').value = '';
+            tasks = [];
+            results = [];
+            document.getElementById('results-body').innerHTML = '';
+            document.getElementById('tasks-body').innerHTML = '';
+            document.getElementById('stats-section').style.display = 'none';
+            document.getElementById('row-status').textContent = 'Chưa tạo hàng';
+            addLog('Đã xóa danh sách task', 'info');
+        }
+
+        // Tạo hàng từ danh sách
+        let taskRows = [];
+
+        async function createRowsFromList() {
+            const taskList = document.getElementById('task-list').value.trim();
+            if (!taskList) {
+                showError('Vui lòng nhập danh sách task trước!');
+                return;
+            }
+
+            const lines = taskList.split('\n').filter(l => l.trim() && !l.trim().startsWith('#'));
+            const tbody = document.getElementById('tasks-body');
+            tbody.innerHTML = '';
+            taskRows = [];
+
+            // First, collect all filepaths to check
+            const filepathsToCheck = [];
+            const lineData = [];
+            
+            lines.forEach((line, index) => {
+                const parts = line.split('|').map(p => p.trim());
+                if (parts.length >= 4) {
+                    const email = parts[0];
+                    const password = parts[1];
+                    const filepath = parts[2];
+                    const missionId = parts[3];
+                    
+                    if (email && password && filepath && missionId) {
+                        filepathsToCheck.push(filepath);
+                        lineData.push({ email, password, filepath, missionId, lineIndex: index });
+                    }
+                }
+            });
+
+            // Check which files exist
+            let fileExistsMap = {};
+            try {
+                const response = await fetch('/api/nop-check-files', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ filepaths: filepathsToCheck })
+                });
+                fileExistsMap = await response.json();
+            } catch (e) {
+                console.error('Error checking files:', e);
+                // If API fails, assume all files exist
+                filepathsToCheck.forEach(fp => fileExistsMap[fp] = true);
+            }
+
+            let okCount = 0;
+            let badCount = 0;
+            let missingFiles = 0;
+
+            lineData.forEach((data) => {
+                const { email, password, filepath, missionId } = data;
+
+                // Check if file exists
+                if (!fileExistsMap[filepath]) {
+                    missingFiles++;
+                    addLog(`⚠️ Bỏ qua: File không tồn tại → ${filepath}`, 'warning');
+                    return;
+                }
+
+                okCount++;
+
+                taskRows.push({ email, password, filepath, missionId });
+            });
+
+            // Tự lọc trùng comment_id theo Gmail ngay khi tạo hàng
+            let dupMap = {};
+            let skippedFullDup = 0;
+            try {
+                const dupResp = await fetch('/api/nop-check-duplicates', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tasks: taskRows.map(t => ({ email: t.email, filepath: t.filepath })) })
+                });
+                const dupData = await dupResp.json();
+                (dupData.items || []).forEach((item, idx) => { dupMap[idx] = item; });
+                const kept = [];
+                taskRows.forEach((t, idx) => {
+                    const info = dupMap[idx];
+                    if (info && info.exists && info.total > 0 && info.is_fully_duplicate) {
+                        skippedFullDup++;
+                        addLog(`⏭ Bỏ hàng trùng toàn bộ: ${t.email} (${info.duplicate_count}/${info.total} link đã up)`, 'warning');
+                        return;
+                    }
+                    kept.push(t);
+                });
+                taskRows = kept;
+            } catch (e) {
+                console.error('Error checking duplicates:', e);
+            }
+
+            const tbody2 = document.getElementById('tasks-body');
+            tbody2.innerHTML = '';
+            taskRows.forEach((task, i) => {
+                const info = Object.values(dupMap).find(d => d && d.email === task.email && d.filepath === task.filepath);
+                const dupTag = (info && info.duplicate_count > 0)
+                    ? ` <span style="color: var(--warning); font-size: 0.8rem;">(trùng ${info.duplicate_count}/${info.total})</span>` : '';
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${i + 1}</td>
+                    <td>${escapeHtml(task.email)}</td>
+                    <td>${escapeHtml(task.password)}</td>
+                    <td>${escapeHtml(task.filepath)}${dupTag}</td>
+                    <td>${escapeHtml(task.missionId)}</td>
+                    <td><button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;" onclick="removeTaskRow(${i}, this)">Xóa</button></td>
+                `;
+                tbody2.appendChild(row);
+            });
+
+            let dupMsg = '';
+            Object.values(dupMap).forEach(info => {
+                if (info && info.duplicate_count > 0 && !info.is_fully_duplicate) {
+                    dupMsg += `${info.email}: trùng ${info.duplicate_count}/${info.total} link. `;
+                }
+            });
+            document.getElementById('dup-report').textContent = dupMsg
+                ? '⚠️ Phát hiện trùng đã up: ' + dupMsg + (skippedFullDup ? `Đã tự bỏ ${skippedFullDup} hàng trùng toàn bộ.` : 'Bấm "Lọc trùng + tạo lại file" để loại link trùng.')
+                : (skippedFullDup ? `Đã tự bỏ ${skippedFullDup} hàng trùng toàn bộ.` : '');
+
+            let statusMsg = `Đã tạo ${taskRows.length} hàng.`;
+            if (badCount > 0) statusMsg += ` Bỏ qua ${badCount} dòng sai định dạng.`;
+            if (missingFiles > 0) statusMsg += ` Bỏ qua ${missingFiles} file không tồn tại.`;
+            if (skippedFullDup > 0) statusMsg += ` Tự lọc ${skippedFullDup} hàng trùng toàn bộ.`;
+            document.getElementById('row-status').textContent = statusMsg;
+
+            hideError();
+            addLog(statusMsg, 'info');
+        }
+
+        function removeTaskRow(index, btn) {
+            if (taskRows[index]) {
+                taskRows.splice(index, 1);
+                // Re-render the table
+                const tbody = document.getElementById('tasks-body');
+                tbody.innerHTML = '';
+                taskRows.forEach((task, i) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${i + 1}</td>
+                        <td>${escapeHtml(task.email)}</td>
+                        <td>${escapeHtml(task.password)}</td>
+                        <td>${escapeHtml(task.filepath)}</td>
+                        <td>${escapeHtml(task.missionId)}</td>
+                        <td><button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;" onclick="removeTaskRow(${i}, this)">Xóa</button></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                document.getElementById('row-status').textContent = `Đã tạo ${taskRows.length} hàng.`;
+            }
+        }
+
+        function deleteAllRows() {
+            taskRows = [];
+            document.getElementById('tasks-body').innerHTML = '';
+            document.getElementById('dup-report').textContent = '';
+            document.getElementById('row-status').textContent = 'Đã xóa tất cả hàng.';
+            addLog('Đã xóa tất cả hàng', 'info');
+        }
+
+        async function checkDuplicatesBeforeUp() {
+            if (taskRows.length === 0) {
+                showError('Chưa có hàng nào. Hãy bấm "Tạo hàng từ danh sách" trước!');
+                return;
+            }
+            hideError();
+            addLog('Đang kiểm tra trùng comment_id theo Gmail...', 'info');
+            try {
+                const resp = await fetch('/api/nop-check-duplicates', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tasks: taskRows.map(t => ({ email: t.email, filepath: t.filepath })) })
+                });
+                const data = await resp.json();
+                const items = data.items || [];
+                let totalDup = 0, fullDup = 0;
+                let msg = '';
+                items.forEach((info, i) => {
+                    if (!info.exists) {
+                        msg += `Hàng ${i + 1} (${info.email}): file không tồn tại. `;
+                        return;
+                    }
+                    totalDup += info.duplicate_count || 0;
+                    if (info.is_fully_duplicate) fullDup++;
+                    else if (info.duplicate_count > 0) msg += `${info.email}: trùng ${info.duplicate_count}/${info.total}. `;
+                });
+                if (totalDup === 0) {
+                    document.getElementById('dup-report').textContent = '✅ Không phát hiện link trùng đã up.';
+                    addLog('Không phát hiện trùng.', 'success');
+                } else {
+                    document.getElementById('dup-report').textContent = `⚠️ Trùng ${totalDup} link đã up với Gmail tương ứng` + (fullDup ? `, ${fullDup} hàng trùng toàn bộ` : '') + (msg ? '. ' + msg : '') + ' Bấm "Lọc trùng + tạo lại file" để loại.';
+                    addLog(`Phát hiện trùng ${totalDup} link.`, 'warning');
+                }
+            } catch (e) {
+                showError('Lỗi kiểm tra trùng: ' + e.message);
+            }
+        }
+
+        async function filterDuplicatesAndRecreate() {
+            if (taskRows.length === 0) {
+                showError('Chưa có hàng nào!');
+                return;
+            }
+            hideError();
+            addLog('Đang lọc trùng và tạo lại file...', 'info');
+            try {
+                const resp = await fetch('/api/nop-filter-duplicates', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ tasks: taskRows.map(t => ({ email: t.email, filepath: t.filepath })) })
+                });
+                const data = await resp.json();
+                const items = data.items || [];
+                const tbody = document.getElementById('tasks-body');
+                tbody.innerHTML = '';
+                const kept = [];
+                let removedTotal = 0, droppedRows = 0;
+                items.forEach((info, i) => {
+                    const src = taskRows[i];
+                    if (!src) return;
+                    removedTotal += info.removed || 0;
+                    if (info.remaining <= 0 && info.total > 0) {
+                        droppedRows++;
+                        addLog(`⏭ Bỏ hàng trùng toàn bộ: ${src.email}`, 'warning');
+                        return;
+                    }
+                    const row_task = { ...src };
+                    if (info.removed > 0 && info.new_filepath) row_task.filepath = info.new_filepath;
+                    kept.push(row_task);
+                });
+                taskRows = kept;
+                taskRows.forEach((task, i) => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${i + 1}</td>
+                        <td>${escapeHtml(task.email)}</td>
+                        <td>${escapeHtml(task.password)}</td>
+                        <td>${escapeHtml(task.filepath)}</td>
+                        <td>${escapeHtml(task.missionId)}</td>
+                        <td><button class="btn btn-secondary" style="padding: 4px 8px; font-size: 0.8rem;" onclick="removeTaskRow(${i}, this)">Xóa</button></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+                document.getElementById('row-status').textContent = `Đã tạo lại ${taskRows.length} hàng, loại ${removedTotal} link trùng` + (droppedRows ? `, bỏ ${droppedRows} hàng trùng toàn bộ.` : '.');
+                document.getElementById('dup-report').textContent = removedTotal ? `✅ Đã lọc ${removedTotal} link trùng, file mới nằm ở config_all/nop_uploads/deduped.` : '✅ Không có link trùng cần lọc.';
+                addLog(`Đã lọc ${removedTotal} link trùng.`, 'success');
+            } catch (e) {
+                showError('Lỗi lọc trùng: ' + e.message);
+            }
+        }
+
+        function clearLog() {
+            document.getElementById('log-container').innerHTML = '<div class="log-entry info">Sẵn sàng...</div>';
+        }
+
+        function copyResults() {
+            let text = '';
+            results.forEach((r, i) => {
+                text += `${i+1} | ${r.email} | ${r.missionId} | ${r.numLinks || '-'} | ${r.time || '-'} | ${r.statusText} | ${r.details || '-'}\n`;
+            });
+            
+            navigator.clipboard.writeText(text).then(async () => {
+                await uiAlert('Đã copy kết quả!');
+            }).catch(async () => {
+                await uiAlert('Không thể copy!');
+            });
+        }
+
+        async function startQueue() {
+            const system = document.querySelector('input[name="system"]:checked').value;
+            const numWorkers = parseInt(document.getElementById('num-workers').value) || 1;
+            const delayMin = parseFloat(document.getElementById('delay-min').value) || 0;
+            const delayMax = parseFloat(document.getElementById('delay-max').value) || 0;
+            const checkNopEnabled = Boolean(document.getElementById('check-nop-enabled')?.checked);
+
+            // Sử dụng taskRows đã được tạo từ "Tạo hàng từ danh sách"
+            if (taskRows.length === 0) {
+                // Nếu chưa có hàng nào, thử parse từ textarea
+                const taskList = document.getElementById('task-list').value.trim();
+                if (!taskList) {
+                    showError('Vui lòng nhập danh sách task hoặc tạo hàng từ danh sách!');
+                    return;
+                }
+
+                const lines = taskList.split('\n').filter(l => l.trim() && !l.trim().startsWith('#'));
+                for (const line of lines) {
+                    const parts = line.split('|').map(p => p.trim());
+                    if (parts.length >= 4) {
+                        taskRows.push({
+                            email: parts[0],
+                            password: parts[1],
+                            filepath: parts[2],
+                            missionId: parts[3]
+                        });
+                    }
+                }
+            }
+
+            if (taskRows.length === 0) {
+                showError('Không có task hợp lệ! Định dạng: email|password|file.xlsx|missionId');
+                return;
+            }
+
+            // Copy taskRows to tasks for processing
+            tasks = [...taskRows];
+
+            hideError();
+            setLoading(true);
+            results = [];
+            document.getElementById('results-body').innerHTML = '';
+            
+            addLog(`Bắt đầu với ${tasks.length} task, hệ thống: ${system}, luồng: ${numWorkers}, check link đã nộp: ${checkNopEnabled ? 'BẬT (3 link/file)' : 'TẮT'}`, 'info');
+
+            try {
+                const response = await fetch('/api/nop-upload', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        tasks: tasks,
+                        system: system,
+                        num_workers: numWorkers,
+                        delay_min: delayMin,
+                        delay_max: delayMax,
+                        check_nop_enabled: checkNopEnabled
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showError(data.error || 'Có lỗi xảy ra');
+                    return;
+                }
+
+                // Process results (this would be handled by SSE in a real implementation)
+                if (data.results) {
+                    data.results.forEach(r => addResult(r));
+                }
+
+            } catch (error) {
+                showError('Lỗi kết nối: ' + error.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        function stopQueue() {
+            if (!isRunning) return;
+            
+            fetch('/api/nop-stop', { method: 'POST' })
+                .then(() => {
+                    addLog('Đã gửi yêu cầu dừng...', 'warning');
+                })
+                .catch(err => {
+                    console.error(err);
+                });
+        }
+    </script>
+    {% include 'includes/ui_shared_css.html' %}
+</body>
+</html>
+
